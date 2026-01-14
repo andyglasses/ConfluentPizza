@@ -1,0 +1,63 @@
+﻿@page "/"
+@model MenuModel
+@{
+    ViewData["Title"] = "View menu to order a pizza";
+}
+<partial name="Shared/NavbarPartial"/>
+<h4><span class="badge badge-dark w-100">Customise your pizza</span></h4>
+<form class="needs-validation" method="POST">
+    <div class="row">
+        <div class="col-3">
+            <label asp-for="Order.Sauce">Sauce:</label>
+            @foreach(var s in Model.Sauces)
+            {
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input asp-for="Order.Sauce" class="form-check-input" type="radio" value="@s" required>
+                   @s
+                </label>
+            </div>
+            }
+        </div>
+        <div class="col-3">
+            <label asp-for="Order.Cheese">Cheese:</label>
+        @foreach(var s in Model.Cheeses)
+        {
+            <div class="form-check">
+                <label class="form-check-label">
+                        <input asp-for="Order.Cheese" class="form-check-input" type="radio" value="@s" required>
+                    @s
+                </label>
+            </div>
+            
+            }
+        </div>
+        <div class="col-3">
+            <label asp-for="Order.MainTopping">Main topping:</label>
+        @foreach(var s in Model.MainToppings)
+        {
+            <div class="form-check">
+                <label class="form-check-label">
+                        <input asp-for="Order.MainTopping" class="form-check-input" type="radio" value="@s" required>
+                    @s
+                </label>
+            </div>
+        }
+        </div>
+        <div class="col-3">
+            <label>Extra toppings:</label>
+        @foreach (var s in Model.ExtraToppings)
+            {
+                <div class="form-check">
+                    <label class="form-check-label">
+                        <input name="Order.SelectedExtraToppings" class="form-check-input" type="checkbox" value="@s">
+                       @s
+                    </label>
+                </div>
+            }
+        </div>
+    </div>
+    <br>
+    <button type="submit" class="btn btn-primary">Submit your order</button>
+    <button type="reset" class="btn btn-warning">Clear form</button>
+</form>
